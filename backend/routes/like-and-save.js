@@ -27,13 +27,6 @@ router.post('/like', async (req, res) => {
             [email, note_id]
         )
 
-        // debug
-        console.log('Email:', email);
-        console.log('Note ID:', note_id);
-        console.log('Like records:', like_record);
-        console.log('Number of records:', like_record.length);
-        // debug
-
         if (like_record.length > 0) {
             return res.status(409).json({
                 error: 'You already liked this note'
@@ -91,8 +84,8 @@ router.post('/save', async (req, res) => {
         }
 
         await db.query(`
-            INSERT INTO saves (email, note_id)
-            VALUES (?, ?)
+            INSERT INTO saves (email, note_id, save_time)
+            VALUES (?, ?, NOW())
         `, [email, note_id]);
 
         return res.status(201).json({

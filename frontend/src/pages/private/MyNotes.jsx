@@ -248,7 +248,7 @@ function MyNotes(){
     }
 
     async function onReactionError(error) {
-        setActionError(handleError(error));
+        setActionError(error.message);
     }
 
     const myNotes = (data || [])
