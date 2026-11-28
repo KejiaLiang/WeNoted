@@ -110,7 +110,7 @@ function MyNotes(){
         })
 
         if (!response.ok){
-            throw new Error(`Failed to get course options: ${response.status}`);
+            throw new Error(`Failed to get semester options: ${response.status}`);
         }
 
         const semesters = await response.json();
@@ -163,12 +163,12 @@ function MyNotes(){
 
     async function handleCourseChange(course){
         setCourse(course);
-        updateSemesters();
+        updateSemesters(email, course);
     }
 
     async function handleSemesterChange(semester){
         setSemester(semester);
-        updateCourses();
+        updateCourses(email, semester);
     }
 
     function onReaction(updated, kind) {

@@ -111,7 +111,7 @@ function SavedNotes(){
         })
 
         if (!response.ok){
-            throw new Error(`Failed to get course options: ${response.status}`);
+            throw new Error(`Failed to get semester options: ${response.status}`);
         }
 
         const semesters = await response.json();
