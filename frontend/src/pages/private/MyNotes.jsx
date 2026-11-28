@@ -196,7 +196,7 @@ function MyNotes(){
 
                 setData(current =>
                     current.map(item =>
-                        item.note_id === note.note_id
+                        item.note_id === updated.note_id
                             ? {
                                 ...item,
                                 ...{ liked: true }
@@ -228,7 +228,7 @@ function MyNotes(){
 
                 setData(current =>
                     current.map(item =>
-                        item.note_id === note.note_id
+                        item.note_id === updated.note_id
                             ? {
                                 ...item,
                                 ...{ saved: true }
