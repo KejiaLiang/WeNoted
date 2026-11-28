@@ -1,6 +1,6 @@
 /*
 Feature owner: Yuqing Zhou
-This file reuses the note-card layout from Leon's Browse.jsx (between <section> and </section>). 
+This file reuses some of the note-card layout from Leon's Browse.jsx (between <section> and </section>). 
 */
 import {Link} from 'react-router-dom';
 import {useState, useEffect} from 'react';
@@ -193,6 +193,18 @@ function MyNotes(){
                 if (!response.ok) {
                     throw new Error(result.error);
                 }
+
+                setData(current =>
+                    current.map(item =>
+                        item.note_id === note.note_id
+                            ? {
+                                ...item,
+                                ...{ liked: true }
+                            }
+                            : item
+                    )
+                );
+
             }
             if (kind === "save") {
                 const response = await fetch('/api/like-and-save/save', {
@@ -213,6 +225,17 @@ function MyNotes(){
                 if (!response.ok) {
                     throw new Error(result.error);
                 }
+
+                setData(current =>
+                    current.map(item =>
+                        item.note_id === note.note_id
+                            ? {
+                                ...item,
+                                ...{ saved: true }
+                            }
+                            : item
+                    )
+                );
             }
         } catch (error) {
         onReactionError(error);
@@ -324,13 +347,13 @@ function MyNotes(){
                                             </Link>
 
                                             <div className="card-actions">
-                                                <Reaction
-                                                    kind="like"
-                                                    compact
-                                                    note={note}
-                                                    onUpdate={onReaction}
-                                                    onError={onReactionError}
-                                                />
+                                                <button
+                                                    className="action compact"
+                                                    onClick={() => update(note, 'like')}
+                                                    title="Like note"
+                                                >
+                                                <Icon name="heart" filled={note.liked} />
+                                                </button>
 
                                                 <Link
                                                     to={detail + '#comments'}
@@ -340,13 +363,13 @@ function MyNotes(){
                                                     <Icon name="comment" />
                                                 </Link>
 
-                                                <Reaction
-                                                    kind="save"
-                                                    compact
-                                                    note={note}
-                                                    onUpdate={onReaction}
-                                                    onError={onReactionError}
-                                                />
+                                                <button
+                                                    className="wn-action compact"
+                                                    onClick={() => update(note, 'save')}
+                                                    title="Save note"
+                                                >
+                                                <Icon name="star" filled={note.saved} />
+                                                </button>
                                             </div>
                                         </article>
                                     );
