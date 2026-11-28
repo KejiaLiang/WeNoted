@@ -171,12 +171,60 @@ function MyNotes(){
         updateCourses(email, semester);
     }
 
-    function onReaction(updated, kind) {
-        setActionError('');
-        update(updated, kind);
+    // API calls for likes and saves
+    async function update(updated, kind) {
+        try {
+            if (kind === "like") {
+                const response = await fetch('/api/like-and-save/like', {
+                    method: 'POST',
+                    
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    
+                    body: JSON.stringify({
+                        email: email,
+                        note_id: updated.note_id
+                    })
+            })
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error);
+                }
+            }
+            if (kind === "save") {
+                const response = await fetch('/api/like-and-save/save', {
+                    method: 'POST',
+                    
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    
+                    body: JSON.stringify({
+                        email: email,
+                        note_id: updated.note_id
+                    })
+                })
+
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error);
+                }
+            }
+        } catch (error) {
+        onReactionError(error);
+        }
     }
 
-    function onReactionError(error) {
+    async function onReaction(updated, kind) {
+        setActionError('');
+        await update(updated, kind);
+    }
+
+    async function onReactionError(error) {
         setActionError(handleError(error));
     }
 
@@ -199,7 +247,6 @@ function MyNotes(){
         return 0;
         });
 
-    // TODO: handle likes and comments
     // TODO: page numbers and other formatting issues
 
     return(
