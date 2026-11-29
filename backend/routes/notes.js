@@ -148,13 +148,22 @@ router.get('/saved-notes', async (req, res) => {
                 n.num_likes,
                 s.save_time,
                 u.first_name AS publisher_fname,
-                u.last_name AS publisher_lname
+                u.last_name AS publisher_lname,
+
+                CASE 
+                    WHEN l.email IS NOT NULL THEN 1
+                    ELSE 0
+                END AS liked,
+
+                1 AS saved
+
             FROM notes n 
             INNER JOIN saves s ON n.note_id = s.note_id
             LEFT JOIN users u ON u.email = n.publisher_email
+            LEFT JOIN likes l ON l.note_id = n.note_id AND l.email = ?
             WHERE s.email = ?
             `, 
-            [email]
+            [email, email]
         );
 
         res.status(200).json(result);
