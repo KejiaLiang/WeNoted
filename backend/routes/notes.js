@@ -5,6 +5,8 @@ const db = require('../db');
 const router = express.Router();
 const fs = require('fs');
 
+
+//Kejia Liang
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 
 
@@ -124,6 +126,8 @@ router.post('/upload', handleUpload, async (req, res) => {
     
 });
 
+
+// Yuqing Zhou
 // Get Saved Notes by Email
 router.get('/saved-notes', async (req, res) => {
     try {
