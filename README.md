@@ -32,4 +32,4 @@ Mert Cezar
 Yuqing Zhou: 
 - Reused Leon's Browse.css (copy-paste with very minor modifications, modifications mostly for Classname mismatches). 
 - Reused getCredentials() from Kejia's PrivateNav.jsx in both SavedNotes.jsx and MyNotes.jsx. 
-- Reused some of the note-card layout from Leon's Browse.jsx for note displaying, with heavy modifications (initially copied the whole note display section, but later changed around 50% of the code for debugging and refactoring; refactoring was due to the initial useNotes.js not entirely working and I didn't understand it enough to efficiently use it, so I created like-and-save.js to handle note reactions instead). 
+- Reused some of the note-card layout from Leon's Browse.jsx for note displaying in both SavedNotes.jsx and MyNotes.jsx, with heavy modifications (due to I coded my features before Leon finished useNotes.js, I used my own APIs in like-and-save which caused the frontend refactoring). 
