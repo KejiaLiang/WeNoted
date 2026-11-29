@@ -191,7 +191,7 @@ router.get('/my-notes', async (req, res) => {
                 n.description, 
                 n.num_likes,
                 u.first_name AS publisher_fname,
-                u.last_name AS publisher_lname
+                u.last_name AS publisher_lname,
             
                 CASE 
                     WHEN l.email IS NOT NULL THEN 1
@@ -209,12 +209,12 @@ router.get('/my-notes', async (req, res) => {
             LEFT JOIN saves s ON s.note_id = n.note_id AND s.email = ?
             WHERE u.email = ?
             `, 
-            [email]
+            [email, email, email]
         );
 
         res.status(200).json(result);
 
-    }catch (error) {
+    } catch (error) {
         console.error(error);
 
         res.status(500).json({
