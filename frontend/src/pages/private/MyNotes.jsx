@@ -271,8 +271,6 @@ function MyNotes(){
         return 0;
         });
 
-    // TODO: page numbers and other formatting issues
-
     return(
         <div className='whole-page'>
             <NoteLayout>
@@ -330,7 +328,7 @@ function MyNotes(){
                                                 <div className="thumb">
                                                     {note.previewUrl
                                                         ? <img src={note.previewUrl} alt="" />
-                                                        : <span>PDF</span> // TODO: make individual note page and fix thumbnail
+                                                        : <span>PDF</span>
                                                     }
                                                 </div>
 
@@ -359,7 +357,7 @@ function MyNotes(){
                                                 <Link
                                                     to={detail + '#comments'}
                                                     className="action compact"
-                                                    aria-label={'Comments on ' + note.title /* TODO: implement comments */}
+                                                    aria-label={'Comments on ' + note.title}
                                                 >
                                                     <Icon name="comment" />
                                                 </Link>
