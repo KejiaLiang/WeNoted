@@ -39,7 +39,7 @@ function MyNotes(){
 
     // Get the user's email
     async function getCredentials(){
-        const ticket= '123';
+        const ticket = localStorage.getItem("ticket"); 
 
         const response = await fetch('/api/auth/getUser', {
             method: "POST",

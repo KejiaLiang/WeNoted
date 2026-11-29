@@ -1,3 +1,5 @@
+//Kejia Liang
+
 import {Link} from 'react-router-dom';
 import './PublicNav.css';
 import Logo from './Logo'
@@ -13,6 +15,7 @@ function PublicNav() {
 
     const previousWidth = useRef(window.innerWidth > 920);
 
+    //close side menu if width > 920
     useEffect(() => {
         function handleResize() {
             const currentWidth = window.innerWidth > 920;

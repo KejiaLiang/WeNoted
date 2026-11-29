@@ -130,8 +130,8 @@ function Upload(){
                 }
         
 
-        //retrieve ticket **********************************************
-        const ticket = '123' //getTicket();  ****************************************************
+        //retrieve ticket 
+        const ticket = getTicket(); 
         if (!ticket){
             showAlert("File cannot be uploaded. Missing Ticket");
             return;

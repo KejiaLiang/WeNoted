@@ -1,3 +1,5 @@
+//Kejia Liang
+
 import {Link} from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import './PrivateNav.css';
@@ -27,8 +29,7 @@ function PrivateNav(){
 
     //get email + name
     async function getCredentials(){
-        //const ticket= localStorage.getItem('ticket'); ********************
-        const ticket= '123';
+        const ticket= localStorage.getItem('ticket'); 
 
         try {
 
@@ -60,8 +61,8 @@ function PrivateNav(){
     async function logout(){
 
         
-        //const ticket= localStorage.getItem('ticket'); ********************
-        const ticket= '123';
+        const ticket= localStorage.getItem('ticket');
+      
         try{
             const response = await fetch('/api/auth/logout', {
             method: "POST",
