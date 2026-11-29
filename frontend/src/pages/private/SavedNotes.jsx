@@ -194,6 +194,17 @@ function SavedNotes(){
                 if (!response.ok) {
                     throw new Error(result.error);
                 }
+
+                setData(current =>
+                    current.map(item =>
+                        item.note_id === updated.note_id
+                            ? {
+                                ...item,
+                                liked: result.liked
+                            }
+                            : item
+                    )
+                );
             }
             if (kind === "save") {
                 const response = await fetch('/api/like-and-save/save', {
@@ -214,6 +225,24 @@ function SavedNotes(){
                 if (!response.ok) {
                     throw new Error(result.error);
                 }
+
+                setData(current =>
+                    current.map(item =>
+                        item.note_id === updated.note_id
+                            ? {
+                                ...item,
+                                saved: result.saved
+                            }
+                            : item
+                    )
+                );
+
+                // stop displaying unsaved note
+                if (!result.saved) {
+                    setData(current =>
+                        current.filter(item => item.note_id !== updated.note_id)
+                    );
+                }
             }
         } catch (error) {
         onReactionError(error);
@@ -226,7 +255,7 @@ function SavedNotes(){
     }
 
     async function onReactionError(error) {
-        setActionError(handleError(error));
+        setActionError(error.message);
     }
 
     const savedNotes = (data || [])
@@ -306,7 +335,7 @@ function SavedNotes(){
                                             <div className="thumb">
                                                 {note.previewUrl
                                                     ? <img src={note.previewUrl} alt="" />
-                                                    : <span>PDF</span> // TODO: fix thumbnail
+                                                    : <span>PDF</span> // TODO: make individual note page and fix thumbnail
                                                 }
                                             </div>
 
@@ -324,29 +353,29 @@ function SavedNotes(){
                                         </Link>
 
                                         <div className="card-actions">
-                                            <Reaction
-                                                kind="like"
-                                                compact
-                                                note={note}
-                                                onUpdate={onReaction}
-                                                onError={onReactionError}
-                                            />
+                                            <button
+                                                    className="action compact"
+                                                    onClick={() => update(note, 'like')}
+                                                    title="Like note"
+                                                >
+                                                <Icon name="heart" filled={Boolean(note.liked)} />
+                                                </button>
 
                                             <Link
                                                 to={detail + '#comments'}
                                                 className="action compact"
-                                                aria-label={'Comments on ' + note.title}
+                                                aria-label={'Comments on ' + note.title /* TODO: implement comments */}
                                             >
                                                 <Icon name="comment" />
                                             </Link>
 
-                                            <Reaction
-                                                kind="save"
-                                                compact
-                                                note={note}
-                                                onUpdate={onReaction}
-                                                onError={onReactionError}
-                                            />
+                                            <button
+                                                className="action compact"
+                                                onClick={() => update(note, 'save')}
+                                                title="Save note"
+                                            >
+                                            <Icon name="star" filled={Boolean(note.saved)} />
+                                            </button>
                                         </div>
                                     </article>
                                 );

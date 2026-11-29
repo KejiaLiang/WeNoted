@@ -1,6 +1,8 @@
 /*
 Feature owner: Yuqing Zhou
 This file reuses some of the note-card layout from Leon's Browse.jsx (between <section> and </section>). 
+Reused getCredentials() from Kejia's PrivateNav.jsx. 
+(reusage was after debugging and/or modifications)
 */
 import {Link} from 'react-router-dom';
 import {useState, useEffect} from 'react';
@@ -15,7 +17,6 @@ function MyNotes(){
     const [courseOptions, setCourseOptions] = useState([]);
     const [semesterOptions, setSemesterOptions] = useState([]);
     const [actionError, setActionError] = useState('');
-
     const [email, setEmail] = useState('');
 
     const [data, setData] = useState([]);
