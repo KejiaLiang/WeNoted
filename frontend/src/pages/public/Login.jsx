@@ -65,13 +65,13 @@ function Login() {
   const navigate = useNavigate();
 
   return (
-    <div className="c1">
+    <div className="cc1">
       <header className="auth-topbar">
         <Link to="/" className="brand-mark">WeNoted</Link>
         <span className="auth-tag">McGill Course Notes</span>
       </header>
 
-      <div className="c2">
+      <div className="cc2">
         <h1>WeNoted</h1>
         <h2>Log In</h2>
         {errors.form && <p className="error-text">{errors.form}</p>}
