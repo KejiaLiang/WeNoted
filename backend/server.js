@@ -11,13 +11,15 @@ app.use(express.json());
 const notesRoutes = require('./routes/notes');
 const userRoutes = require('./routes/users');
 const coursesSemestersRoute = require('./routes/courses-and-semesters');
-const likeSaveRoute = require('./routes/like-and-save');
+const loginRoutes = require('./routes/login');
+const signupRoutes = require('./routes/signup');
 
 //register routes
 app.use('/api/notes', notesRoutes); 
 app.use('/api/auth', userRoutes); 
 app.use('/api/courses-and-semesters', coursesSemestersRoute);
-app.use('/api/like-and-save', likeSaveRoute);
+app.use('/api/login', loginRoutes);
+app.use('/api/signup', signupRoutes);
 
 // Handle unmatched API requests
 app.use('/api', (req, res) => {
