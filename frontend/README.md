@@ -20,20 +20,21 @@ If you are developing a production application, we recommend using TypeScript wi
 With Node 22.12+ and the frontend dependencies installed, run `npm run dev:notes`
 in this directory and open `/browse`. This explicit development mode uses seven
 sample PDFs. Likes, saves and comments persist in that browser's local storage.
-The normal dev server and production build use the same-origin notes API.
+For live data, start the backend on port 3000 and run `npm run dev` in the
+frontend directory. Vite forwards `/api` to the backend.
 
 ### Integration contract
 
-The team server needs to supply these routes. Authenticate the current user
-on every request, including PDF and preview image requests. Return HTTP 401 for
-an expired or missing session and 404 for a missing note. The pages redirect a
-401 to the existing login route. They currently use same-origin session cookies;
-adapt the request helper in `src/notes/api.js` if the team chooses another ticket transport.
+Browse and note detail send the login ticket in the Authorization header as a
+Bearer token. All signed-in users see the same catalog. Likes and saves belong
+to the ticket holder. A missing or expired ticket returns 401 and redirects the
+page to login. A missing note or PDF returns 404.
 
 | Route | Returns |
 | --- | --- |
 | GET /api/notes | JSON array of note summaries available to the current user |
 | GET /api/notes/:id | One summary plus its comments |
+| GET /api/notes/:id/pdf | The uploaded PDF for preview and download |
 | PUT or DELETE /api/notes/:id/like | Sets or clears the user's like. Returns the updated liked and likeCount values with id |
 | PUT or DELETE /api/notes/:id/save | Sets or clears the user's saved note. Returns saved and id |
 | POST /api/notes/:id/comments | Accepts a JSON text field. Returns id, comments and commentCount after insertion |

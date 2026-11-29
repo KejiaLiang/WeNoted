@@ -236,11 +236,6 @@ router.get('/my-notes', async (req, res) => {
     }
 });
 
-
-
-
-
-
-
+router.use(require('./browse'));
 
 module.exports = router;

@@ -20,5 +20,6 @@ Kejia Liang:
 - Used LLM to write the useEffect() in PublicNav.jsx
 
 Leon Song
+- Used Codex for the Browse and note detail pages, their shared components and styles, the local preview fixtures, and the notes API integration and testing.
 
 Mert Cezar 

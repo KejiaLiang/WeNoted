@@ -1,9 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { notesApi } from '../../notes/api';
+import { fetchPdf, notesApi, preview } from '../../notes/api';
 import { BackLink, Icon, NoteLayout, Reaction, Status } from '../../notes/NoteUI';
 import { dateLabel, useNotes } from '../../notes/useNotes';
 import './NotePage.css';
+
+function usePdf(note, handleError) {
+  const id = note?.id;
+  const [url, setUrl] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!id || preview) return;
+    const controller = new AbortController();
+    let objectUrl;
+    fetchPdf(id, controller.signal).then(blob => {
+      if (controller.signal.aborted) return;
+      objectUrl = URL.createObjectURL(blob);
+      setUrl(objectUrl);
+    }).catch(reason => {
+      if (controller.signal.aborted) return;
+      handleError(reason);
+      setError('PDF unavailable.');
+    });
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [id, handleError]);
+  return { url: preview ? note?.pdfUrl : url, error };
+}
 
 function Detail({ id, returnTo, jump }) {
   const { data: note, error, retry, update, handleError } = useNotes(id);
@@ -13,6 +38,7 @@ function Detail({ id, returnTo, jump }) {
   const [feedback, setFeedback] = useState('');
   const [shareUrl, setShareUrl] = useState('');
   const commentBox = useRef(null);
+  const pdf = usePdf(note, handleError);
   const hasNote = Boolean(note);
   useEffect(() => {
     if (jump && hasNote) commentBox.current?.focus();
@@ -51,9 +77,9 @@ function Detail({ id, returnTo, jump }) {
   return <NoteLayout><BackLink to={returnTo} />
     {!note ? <Status error={error} retry={retry} /> : <div className="wn-detail">
       <div className="wn-reader">
-        <object type="application/pdf" data={note.pdfUrl.split('#')[0] + '#navpanes=0&view=FitH'} aria-label={'PDF preview of ' + note.title}>
-          <a href={note.pdfUrl}>Open PDF</a>
-        </object>
+        {pdf.url ? <object type="application/pdf" data={pdf.url + '#navpanes=0&view=FitH'} aria-label={'PDF preview of ' + note.title}>
+          <a href={pdf.url}>Open PDF</a>
+        </object> : <p className="wn-status" role="status">{pdf.error || 'Loading PDF…'}</p>}
       </div>
       <section className="wn-info"><p className="wn-course">{note.course} · {note.semester}</p>
         <h1>{note.title}</h1><p className="wn-meta">{note.author} · {dateLabel(note.published)}</p>
@@ -62,7 +88,7 @@ function Detail({ id, returnTo, jump }) {
           <Reaction kind="like" {...reactions} />
           <button className="wn-action" onClick={() => commentBox.current.focus()}><Icon name="comment" />Comment</button>
           <button className="wn-action" onClick={share}><Icon name="share" />Share</button>
-          <a className="wn-action" href={note.pdfUrl} download={note.title + '.pdf'}><Icon name="download" />Download PDF</a>
+          {pdf.url && <a className="wn-action" href={pdf.url} download={note.title + '.pdf'}><Icon name="download" />Download PDF</a>}
           <Reaction kind="save" {...reactions} />
         </div>
         {shareUrl && <label className="wn-share-url">Note link<input readOnly value={shareUrl} onFocus={e => e.target.select()} /></label>}
