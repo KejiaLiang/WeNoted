@@ -282,7 +282,7 @@ function MyNotes(){
                     <h1>My Notes</h1>
                     {data && (
                         <p role="status">
-                            You have published {myNotes.length} {myNotes.length === 1 ? 'note' : 'notes'}
+                            You have published {myNotes.length} {myNotes.length <= 1 ? 'note' : 'notes'}
                         </p>
                     )}
                 </header>

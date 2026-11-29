@@ -292,7 +292,7 @@ function SavedNotes(){
                     <h1>Saved Notes</h1>
                     {data && (
                         <p role="status">
-                            {savedNotes.length} {savedNotes.length === 1 ? 'note' : 'notes'} saved
+                            {savedNotes.length} {savedNotes.length <= 1 ? 'note' : 'notes'} saved
                         </p>
                     )}
                 </header>
