@@ -237,12 +237,16 @@ function SavedNotes(){
                     )
                 );
 
-                // stop displaying unsaved note
+                /* this code was for stopping displaying unsaved note,
+                    I decided to delete it so that the user can regret an unsave action.
+
                 if (!result.saved) {
                     setData(current =>
                         current.filter(item => item.note_id !== updated.note_id)
                     );
                 }
+                    
+                */
             }
         } catch (error) {
         onReactionError(error);
