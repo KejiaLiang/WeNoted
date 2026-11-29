@@ -14,7 +14,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  background: url('../../assets/redpath_museum_summer_2.jpg.jpg') center / cover no-repeat fixed;
+  background: url('../../assets/redpath_museum_summer_2.jpg') center / cover no-repeat fixed;
   padding: 2rem 1rem 1rem;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
