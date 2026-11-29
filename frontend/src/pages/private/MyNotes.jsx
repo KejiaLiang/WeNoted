@@ -199,7 +199,7 @@ function MyNotes(){
                         item.note_id === updated.note_id
                             ? {
                                 ...item,
-                                liked: !item.liked
+                                liked: result.liked
                             }
                             : item
                     )
@@ -231,7 +231,7 @@ function MyNotes(){
                         item.note_id === updated.note_id
                             ? {
                                 ...item,
-                                saved: !item.saved
+                                saved: result.saved
                             }
                             : item
                     )
