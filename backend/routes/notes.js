@@ -149,7 +149,7 @@ router.get('/saved-notes', async (req, res) => {
                 n.publish_time, 
                 n.filepath, 
                 n.description, 
-                n.num_likes,
+                (SELECT COUNT(*) FROM likes WHERE note_id = n.note_id) AS num_likes,
                 s.save_time,
                 u.first_name AS publisher_fname,
                 u.last_name AS publisher_lname,
@@ -170,7 +170,7 @@ router.get('/saved-notes', async (req, res) => {
             [email, email]
         );
 
-        res.status(200).json(result);
+        res.json(result.map(note => ({ ...note, num_likes: Number(note.num_likes) })));
 
     }catch (error) {
         console.error(error);
@@ -202,7 +202,7 @@ router.get('/my-notes', async (req, res) => {
                 n.publish_time, 
                 n.filepath, 
                 n.description, 
-                n.num_likes,
+                (SELECT COUNT(*) FROM likes WHERE note_id = n.note_id) AS num_likes,
                 u.first_name AS publisher_fname,
                 u.last_name AS publisher_lname,
             
@@ -225,7 +225,7 @@ router.get('/my-notes', async (req, res) => {
             [email, email, email]
         );
 
-        res.status(200).json(result);
+        res.json(result.map(note => ({ ...note, num_likes: Number(note.num_likes) })));
 
     } catch (error) {
         console.error(error);

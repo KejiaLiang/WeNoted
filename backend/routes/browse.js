@@ -7,9 +7,10 @@ const router = express.Router();
 router.use(async (req, res, next) => {
     res.set('Cache-Control', 'private, no-store');
     const ticket = req.get('Authorization')?.match(/^Bearer (\S+)$/i)?.[1];
-    const users = ticket ? await db.query('SELECT email FROM tickets WHERE ticket = ?', [ticket]) : [];
-    if (!users.length) return res.status(401).json({ error: 'Please log in.' });
-    req.viewer = users[0].email;
+    if (!ticket) return res.status(401).json({ error: 'Please log in.' });
+    const [session] = await db.query('SELECT email FROM tickets WHERE ticket = ?', [ticket]);
+    if (!session) return res.status(401).json({ error: 'Please log in.' });
+    req.viewer = session.email;
     next();
 });
 
@@ -24,10 +25,17 @@ const selectNotes = `
 
 function summary(row) {
     return {
-        id: String(row.note_id), title: row.title, course: row.course, semester: row.semester,
-        description: row.description, published: row.published, author: row.author,
-        liked: Boolean(Number(row.liked)), saved: Boolean(Number(row.saved)),
-        likeCount: Number(row.likeCount), commentCount: Number(row.commentCount),
+        id: String(row.note_id),
+        title: row.title,
+        course: row.course,
+        semester: row.semester,
+        description: row.description,
+        published: row.published,
+        author: row.author,
+        liked: Number(row.liked) === 1,
+        saved: Number(row.saved) === 1,
+        likeCount: Number(row.likeCount),
+        commentCount: Number(row.commentCount),
         pdfUrl: '/api/notes/' + row.note_id + '/pdf'
     };
 }
