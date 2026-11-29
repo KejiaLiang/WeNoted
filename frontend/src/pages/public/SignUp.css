@@ -9,13 +9,15 @@ body {
 }
 
 .c1 {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: url('../../assets/mctavish_street_fall.jpg') center / cover no-repeat fixed;
+  padding: 2rem 1rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
-
 .c2 {
     width: 100%;
     max-width: 520px;
@@ -130,3 +132,30 @@ button:disabled {
 .login-link a:hover {
     text-decoration: underline;
 }
+.auth-topbar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.brand-mark {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.auth-tag {
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+

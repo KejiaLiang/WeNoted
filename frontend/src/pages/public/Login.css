@@ -8,15 +8,17 @@ body {
     background: #f5f7f5;
 }
 
-.c1 {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
+.cc1 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: url('../../assets/redpath_museum_summer_2.jpg') center / cover no-repeat fixed;
+  padding: 2rem 1rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
-
-.c2 {
+.cc2 {
     width: 100%;
     max-width: 520px;
     background: white;
@@ -25,14 +27,14 @@ body {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
 }
 
-.c2 h1 {
+.cc2 h1 {
     text-align: center;
     margin: 0;
     color: #2d6a4f;
     font-size: 2.2rem;
 }
 
-.c2 h2 {
+.cc2 h2 {
     text-align: center;
     margin-top: 0.5rem;
     margin-bottom: 2rem;
@@ -130,3 +132,30 @@ button:disabled {
 .login-link a:hover {
     text-decoration: underline;
 }
+.auth-topbar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.brand-mark {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.auth-tag {
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
