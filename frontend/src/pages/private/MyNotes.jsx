@@ -199,7 +199,7 @@ function MyNotes(){
                         item.note_id === updated.note_id
                             ? {
                                 ...item,
-                                ...{ liked: true }
+                                liked: !item.liked
                             }
                             : item
                     )
@@ -231,7 +231,7 @@ function MyNotes(){
                         item.note_id === updated.note_id
                             ? {
                                 ...item,
-                                ...{ saved: true }
+                                saved: !item.saved
                             }
                             : item
                     )
@@ -329,7 +329,7 @@ function MyNotes(){
                                                 <div className="thumb">
                                                     {note.previewUrl
                                                         ? <img src={note.previewUrl} alt="" />
-                                                        : <span>PDF</span> // TODO: fix thumbnail
+                                                        : <span>PDF</span> // TODO: make individual note page and fix thumbnail
                                                     }
                                                 </div>
 
@@ -352,23 +352,23 @@ function MyNotes(){
                                                     onClick={() => update(note, 'like')}
                                                     title="Like note"
                                                 >
-                                                <Icon name="heart" filled={note.liked} />
+                                                <Icon name="heart" filled={Boolean(note.liked)} />
                                                 </button>
 
                                                 <Link
                                                     to={detail + '#comments'}
                                                     className="action compact"
-                                                    aria-label={'Comments on ' + note.title}
+                                                    aria-label={'Comments on ' + note.title /* TODO: implement comments */}
                                                 >
                                                     <Icon name="comment" />
                                                 </Link>
 
                                                 <button
-                                                    className="wn-action compact"
+                                                    className="action compact"
                                                     onClick={() => update(note, 'save')}
                                                     title="Save note"
                                                 >
-                                                <Icon name="star" filled={note.saved} />
+                                                <Icon name="star" filled={Boolean(note.saved)} />
                                                 </button>
                                             </div>
                                         </article>

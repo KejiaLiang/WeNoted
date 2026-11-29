@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../db');
 const router = express.Router();
 
+// Like or unlike a note
 router.post('/like', async (req, res) => {
     try {
         const email = req.body.email;
@@ -28,20 +29,28 @@ router.post('/like', async (req, res) => {
         )
 
         if (like_record.length > 0) {
-            return res.status(409).json({
-                error: 'You already liked this note'
+            await db.query(`
+                DELETE FROM likes
+                WHERE email = ? AND note_id = ?
+                `, 
+                [email, note_id]);
+            return res.status(200).json({
+                liked: false,
+                message: 'Note un-liked successfully'
             });
         }
+        else {
+            await db.query(`
+                INSERT INTO likes (email, note_id)
+                VALUES (?, ?)
+                `, 
+                [email, note_id]);
 
-        await db.query(`
-            INSERT INTO likes (email, note_id)
-            VALUES (?, ?)
-            `, 
-            [email, note_id]);
-
-        return res.status(201).json({
-            message: 'Note liked successfully'
-        });
+            return res.status(201).json({
+                liked: true,
+                message: 'Note liked successfully'
+            });
+        }
 
     } catch (error) {
         console.error(error);
@@ -52,6 +61,7 @@ router.post('/like', async (req, res) => {
     }
 });
 
+// Save or unsave a note
 router.post('/save', async (req, res) => {
     try {
         const email = req.body.email;
@@ -78,19 +88,29 @@ router.post('/save', async (req, res) => {
         )
 
         if (save_record.length > 0) {
-            return res.status(409).json({
-                error: 'You already saved this note'
+            await db.query(`
+                DELETE FROM saves
+                WHERE email = ? AND note_id = ?
+                `, 
+                [email, note_id]);
+
+            return res.status(200).json({
+                saved: false,
+                message: 'Note un-saved successfully'
             });
         }
+        else {
+            await db.query(`
+                INSERT INTO saves (email, note_id, save_time)
+                VALUES (?, ?, NOW())
+            `, 
+            [email, note_id]);
 
-        await db.query(`
-            INSERT INTO saves (email, note_id, save_time)
-            VALUES (?, ?, NOW())
-        `, [email, note_id]);
-
-        return res.status(201).json({
-            message: 'Note saved successfully'
-        });
+            return res.status(201).json({
+                saved: true,
+                message: 'Note saved successfully'
+            });
+        }   
 
     } catch (error) {
         console.error(error);
