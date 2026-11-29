@@ -32,7 +32,7 @@ async function sendForm(e) {
 		window.location.href = '/login';
 	} catch(error) {
 		console.error(error);
-		alert('couldn't connect to server');
+		alert('cannot connect to server');
 	}
 }
 
