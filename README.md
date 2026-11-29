@@ -3,7 +3,7 @@ Github: https://github.com/KejiaLiang/WeNoted
 
 ## Contributions
 
-| Yuqing Zhou | Kejia Liang, 261180895 | Leon Song | Mert Cezar 
+| Yuqing Zhou | Kejia Liang, 261180895 | Leon Song, 261114374 | Mert Cezar 
 | --- | --- | --- | --- |
 | Database setup | Landing page | Browse page | Register |
 | Saved notes page | Upload page | Note Page | Login |
@@ -23,6 +23,7 @@ Kejia Liang:
 - Used LLM to write the useEffect() in PublicNav.jsx
 
 Leon Song
+- Used Codex for the Browse and note detail pages, their shared components and styles, the local preview fixtures, and the notes API integration and testing.
 
 Mert Cezar 
 
