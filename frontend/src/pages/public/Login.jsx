@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './Login.css';
 import Footer from '../../components/Footer';
 
@@ -21,7 +21,7 @@ function validate(email, password) {
   return errors;
 }
 
-async function sendForm(e, setErrors) {
+async function sendForm(e, setErrors, navigate) {
   e.preventDefault();
   setErrors({});
 
@@ -38,7 +38,7 @@ async function sendForm(e, setErrors) {
     const response = await fetch('/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim(), password }),
+      body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
     });
     const data = await response.json();
 
@@ -53,7 +53,7 @@ async function sendForm(e, setErrors) {
     }
 
     localStorage.setItem('ticket', data.ticket);
-    window.location.href = '/browse';
+    navigate('/browse');
   } catch (error) {
     console.error(error);
     setErrors({ form: 'Cannot connect to server.' });
@@ -62,19 +62,25 @@ async function sendForm(e, setErrors) {
 
 function Login() {
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
 
   return (
     <div className="c1">
+      <header className="auth-topbar">
+        <Link to="/" className="brand-mark">WeNoted</Link>
+        <span className="auth-tag">McGill Course Notes</span>
+      </header>
+
       <div className="c2">
         <h1>WeNoted</h1>
         <h2>Log In</h2>
         {errors.form && <p className="error-text">{errors.form}</p>}
-        <form onSubmit={(e) => sendForm(e, setErrors)} noValidate>
+        <form onSubmit={(e) => sendForm(e, setErrors, navigate)} noValidate>
           <label htmlFor="email">Email</label>
           <input
             type="email"
             id="email"
-            placeholder="Enter your email"
+            placeholder="name@mail.mcgill.ca"
             className={errors.email ? 'input-error' : ''}
             required
           />
@@ -94,7 +100,7 @@ function Login() {
 
           <p className="login-link">
             Don&apos;t have an account?
-            <Link to="/signup"> Create one</Link>
+            <Link to="/sign-up"> Create one</Link>
           </p>
           <p className="login-link">
             <Link to="/">Back to landing page</Link>
@@ -107,3 +113,5 @@ function Login() {
 }
 
 export default Login;
+
+

@@ -1,27 +1,30 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './SignUp.css';
 import Footer from '../../components/Footer';
 
 function validate(firstname, surname, email, password, password2) {
   const errors = {};
+  const cleanEmail = email.trim().toLowerCase();
 
   if (!firstname.trim()) {
     errors.firstname = 'First name is required';
-  } else if (firstname.length > 50) {
+  } else if (firstname.trim().length > 50) {
     errors.firstname = 'Length of firstname is too long.';
   }
 
   if (!surname.trim()) {
     errors.surname = 'Surname is required';
-  } else if (surname.length > 50) {
+  } else if (surname.trim().length > 50) {
     errors.surname = 'Length of surname is too long.';
   }
 
-  if (!email.trim()) {
+  if (!cleanEmail) {
     errors.email = 'Email is required';
-  } else if (email.length > 50) {
+  } else if (cleanEmail.length > 50) {
     errors.email = 'Length of email is too long.';
+  } else if (!cleanEmail.endsWith('@mail.mcgill.ca') || cleanEmail.length <= '@mail.mcgill.ca'.length) {
+    errors.email = 'Please use a valid @mail.mcgill.ca email address';
   }
 
   if (!password) {
@@ -39,7 +42,7 @@ function validate(firstname, surname, email, password, password2) {
   return errors;
 }
 
-async function sendForm(e, setErrors) {
+async function sendForm(e, setErrors, navigate) {
   e.preventDefault();
   setErrors({});
 
@@ -60,7 +63,7 @@ async function sendForm(e, setErrors) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         password,
         firstname: firstname.trim(),
         surname: surname.trim(),
@@ -77,23 +80,29 @@ async function sendForm(e, setErrors) {
       return;
     }
 
-    window.location.href = '/login';
+    navigate('/login');
   } catch (error) {
     console.error(error);
-    setErrors({ form: 'cannot connect to server' });
+    setErrors({ form: 'Cannot connect to server' });
   }
 }
 
 function SignUp() {
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
 
   return (
     <div className="c1">
+      <header className="auth-topbar">
+        <Link to="/" className="brand-mark">WeNoted</Link>
+        <span className="auth-tag">McGill Course Notes</span>
+      </header>
+
       <div className="c2">
         <h1>WeNoted</h1>
         <h2>Create Account</h2>
         {errors.form && <p className="error-text">{errors.form}</p>}
-        <form onSubmit={(e) => sendForm(e, setErrors)} noValidate>
+        <form onSubmit={(e) => sendForm(e, setErrors, navigate)} noValidate>
           <label htmlFor="name">First Name</label>
           <input
             type="text"
@@ -118,7 +127,7 @@ function SignUp() {
           <input
             type="email"
             id="email"
-            placeholder="Enter your email here"
+            placeholder="name@mail.mcgill.ca"
             className={errors.email ? 'input-error' : ''}
             required
           />
@@ -150,7 +159,7 @@ function SignUp() {
             Already have an account?
             <Link to="/login"> Log In</Link>
           </p>
-	<p className="login-link">
+          <p className="login-link">
             <Link to="/">Back to landing page</Link>
           </p>
         </form>
@@ -161,3 +170,5 @@ function SignUp() {
 }
 
 export default SignUp;
+
+

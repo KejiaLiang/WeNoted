@@ -28,6 +28,14 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Password must be 100 characters or fewer.' });
     }
 
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 50) {
+      return res.status(400).json({ error: 'Email must be 50 characters or fewer.' });
+    }
+    if (!cleanEmail.endsWith('@mail.mcgill.ca') || cleanEmail.length <= '@mail.mcgill.ca'.length) {
+      return res.status(400).json({ error: 'Email must end with @mail.mcgill.ca' });
+    }
+
     const existingUser = await db.query('SELECT email FROM users WHERE email = ?', [email]);
     if (existingUser.length > 0) {
       return res.status(409).json({ error: 'Email already exists' });
