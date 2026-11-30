@@ -1,6 +1,7 @@
 [
   {
     "id": "flexbox",
+    "canDelete": true,
     "title": "Lecture 5 — CSS Flexbox",
     "course": "COMP 307",
     "semester": "Fall 2026",

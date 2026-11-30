@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchPdf, notesApi, preview } from '../../notes/api';
 import { BackLink, Icon, NoteLayout, Reaction, Status } from '../../notes/NoteUI';
 import { dateLabel, useNotes } from '../../notes/useNotes';
@@ -32,6 +32,8 @@ function usePdf(note, handleError) {
 
 function Detail({ id, returnTo, jump }) {
   const { data: note, error, retry, update, handleError } = useNotes(id);
+  const navigate = useNavigate();
+  const [deleting, setDeleting] = useState(false);
   const [draft, setDraft] = useState('');
   const [limit, setLimit] = useState(10);
   const [posting, setPosting] = useState(false);
@@ -60,6 +62,18 @@ function Detail({ id, returnTo, jump }) {
       setPosting(false);
     }
   }
+  async function deleteNote() {
+    if (deleting || !window.confirm('Delete “' + note.title + '” and its comments? This cannot be undone.')) return;
+    setDeleting(true);
+    try {
+      await notesApi.remove(id);
+      navigate(returnTo, { replace: true });
+    } catch (reason) {
+      setFeedback(handleError(reason));
+      setDeleting(false);
+    }
+  }
+
   async function share() {
     const url = new URL('/note-page', window.location.origin);
     url.searchParams.set('id', id);
@@ -90,6 +104,9 @@ function Detail({ id, returnTo, jump }) {
           <button className="wn-action" onClick={share}><Icon name="share" />Share</button>
           {pdf.url && <a className="wn-action" href={pdf.url} download={note.title + '.pdf'}><Icon name="download" />Download PDF</a>}
           <Reaction kind="save" {...reactions} />
+          {note.canDelete && <button className="wn-action" disabled={deleting} onClick={deleteNote}>
+            {deleting ? 'Deleting…' : 'Delete note'}
+          </button>}
         </div>
         {shareUrl && <label className="wn-share-url">Note link<input readOnly value={shareUrl} onFocus={e => e.target.select()} /></label>}
         {feedback && <p role="status">{feedback}</p>}

@@ -33,7 +33,8 @@ page to login. A missing note or PDF returns 404.
 | Route | Returns |
 | --- | --- |
 | GET /api/notes | JSON array of note summaries available to the current user |
-| GET /api/notes/:id | One summary plus its comments |
+| GET /api/notes/:id | One summary plus its comments and a canDelete flag for the publisher |
+| DELETE /api/notes/:id | Deletes the publisher’s note and its reactions and comments. Returns the deleted id |
 | GET /api/notes/:id/pdf | The uploaded PDF for preview and download |
 | PUT or DELETE /api/notes/:id/like | Sets or clears the user's like. Returns the updated liked and likeCount values with id |
 | PUT or DELETE /api/notes/:id/save | Sets or clears the user's saved note. Returns saved and id |
