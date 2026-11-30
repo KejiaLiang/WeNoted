@@ -70,10 +70,21 @@ router.get('/:id', async (req, res) => {
     res.json({ ...req.note, comments, commentCount: comments.length });
 });
 
+async function removeUnusedPdf(filepath) {
+    if (!uploadPath.test(filepath)) return;
+    try {
+        const rows = await db.query('SELECT 1 FROM notes WHERE filepath = ? LIMIT 1', [filepath]);
+        if (!rows.length) await unlink(filepath);
+    } catch (error) {
+        if (error.code !== 'ENOENT') console.error('Could not remove unused PDF:', error.code);
+    }
+}
+
 router.delete('/:id', async (req, res) => {
     if (!req.note.canDelete) return res.status(403).json({ error: 'Only the publisher can delete this note.' });
 
     const id = req.note.id;
+    let filepath;
     const conn = await db.getConnection();
     try {
         await conn.beginTransaction();
@@ -90,20 +101,14 @@ router.delete('/:id', async (req, res) => {
         await conn.query('DELETE FROM saves WHERE note_id = ?', [id]);
         await conn.query('DELETE FROM notes WHERE note_id = ?', [id]);
         await conn.commit();
-        if (uploadPath.test(note.filepath)) {
-            try {
-                const others = await conn.query('SELECT 1 FROM notes WHERE filepath = ? LIMIT 1', [note.filepath]);
-                if (!others.length) await unlink(note.filepath);
-            } catch (error) {
-                if (error.code !== 'ENOENT') console.error('Could not remove PDF for note', id, error.code);
-            }
-        }
+        filepath = note.filepath;
     } catch (error) {
         await conn.rollback();
         throw error;
     } finally {
         conn.release();
     }
+    await removeUnusedPdf(filepath);
     res.json({ id });
 });
 
@@ -126,9 +131,10 @@ router.post('/:id/comments', async (req, res) => {
 });
 
 router.put('/:id/like', async (req, res) => {
-    await db.query(`INSERT INTO likes (note_id, email)
+    const result = await db.query(`INSERT INTO likes (note_id, email)
          SELECT note_id, ? FROM notes WHERE note_id = ? LOCK IN SHARE MODE
          ON DUPLICATE KEY UPDATE email = VALUES(email)`, [req.viewer, req.note.id]);
+    if (!result.affectedRows) return res.status(404).json({ error: 'Note not found.' });
     await sendLike(req, res, true);
 });
 
@@ -143,9 +149,10 @@ async function sendLike(req, res, liked) {
 }
 
 router.put('/:id/save', async (req, res) => {
-    await db.query(`INSERT INTO saves (note_id, email, save_time)
+    const result = await db.query(`INSERT INTO saves (note_id, email, save_time)
          SELECT note_id, ?, NOW() FROM notes WHERE note_id = ? LOCK IN SHARE MODE
          ON DUPLICATE KEY UPDATE email = VALUES(email)`, [req.viewer, req.note.id]);
+    if (!result.affectedRows) return res.status(404).json({ error: 'Note not found.' });
     res.json({ id: req.note.id, saved: true });
 });
 
