@@ -1,8 +1,10 @@
 const express = require('express');
 const path = require('path');
+const { unlink } = require('node:fs/promises');
 const db = require('../db');
 
 const router = express.Router();
+const uploadPath = /^uploads\/[^/\\]+\.pdf$/i;
 
 router.use(async (req, res, next) => {
     res.set('Cache-Control', 'private, no-store');
@@ -15,7 +17,7 @@ router.use(async (req, res, next) => {
 });
 
 const selectNotes = `
-    SELECT n.note_id, n.filepath, n.title, n.course_id AS course, n.semester, n.description,
+    SELECT n.note_id, n.filepath, n.publisher_email, n.title, n.course_id AS course, n.semester, n.description,
            n.publish_time AS published, CONCAT_WS(' ', u.first_name, u.last_name) AS author,
            EXISTS(SELECT 1 FROM likes WHERE note_id = n.note_id AND email = ?) AS liked,
            EXISTS(SELECT 1 FROM saves WHERE note_id = n.note_id AND email = ?) AS saved,
@@ -50,6 +52,7 @@ router.param('id', async (req, res, next, id) => {
     const rows = await db.query(selectNotes + ' WHERE n.note_id = ?', [req.viewer, req.viewer, id]);
     if (!rows.length) return res.status(404).json({ error: 'Note not found.' });
     req.note = summary(rows[0]);
+    req.note.canDelete = rows[0].publisher_email === req.viewer;
     req.pdfPath = rows[0].filepath;
     next();
 });
@@ -67,24 +70,65 @@ router.get('/:id', async (req, res) => {
     res.json({ ...req.note, comments, commentCount: comments.length });
 });
 
+router.delete('/:id', async (req, res) => {
+    if (!req.note.canDelete) return res.status(403).json({ error: 'Only the publisher can delete this note.' });
+
+    const id = req.note.id;
+    const conn = await db.getConnection();
+    try {
+        await conn.beginTransaction();
+        const [note] = await conn.query(
+            'SELECT filepath FROM notes WHERE note_id = ? AND publisher_email = ? FOR UPDATE', [id, req.viewer]
+        );
+        if (!note) {
+            await conn.rollback();
+            return res.status(404).json({ error: 'Note not found.' });
+        }
+
+        await conn.query('DELETE FROM comments WHERE note_id = ?', [id]);
+        await conn.query('DELETE FROM likes WHERE note_id = ?', [id]);
+        await conn.query('DELETE FROM saves WHERE note_id = ?', [id]);
+        await conn.query('DELETE FROM notes WHERE note_id = ?', [id]);
+        await conn.commit();
+        if (uploadPath.test(note.filepath)) {
+            try {
+                const others = await conn.query('SELECT 1 FROM notes WHERE filepath = ? LIMIT 1', [note.filepath]);
+                if (!others.length) await unlink(note.filepath);
+            } catch (error) {
+                if (error.code !== 'ENOENT') console.error('Could not remove PDF for note', id, error.code);
+            }
+        }
+    } catch (error) {
+        await conn.rollback();
+        throw error;
+    } finally {
+        conn.release();
+    }
+    res.json({ id });
+});
+
 router.get('/:id/pdf', (req, res) => {
     const file = req.pdfPath || '';
-    if (!/^uploads\/[^/\\]+\.pdf$/i.test(file)) return res.status(404).end();
+    if (!uploadPath.test(file)) return res.status(404).end();
     res.type('pdf').sendFile(path.basename(file), { root: path.resolve('uploads'), cacheControl: false });
 });
 
 router.post('/:id/comments', async (req, res) => {
     const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
     if (!text || text.length > 100) return res.status(400).json({ error: 'Use 1 to 100 characters.' });
-    await db.query('INSERT INTO comments (note_id, email, comment_time, content) VALUES (?, ?, NOW(), ?)',
-        [req.note.id, req.viewer, text]);
+    const inserted = await db.query(
+        `INSERT INTO comments (note_id, email, comment_time, content)
+         SELECT note_id, ?, NOW(), ? FROM notes WHERE note_id = ? LOCK IN SHARE MODE`, [req.viewer, text, req.note.id]
+    );
+    if (!inserted.affectedRows) return res.status(404).json({ error: 'Note not found.' });
     const comments = await getComments(req.note.id);
     res.status(201).json({ id: req.note.id, comments, commentCount: comments.length });
 });
 
 router.put('/:id/like', async (req, res) => {
-    await db.query('INSERT INTO likes (note_id, email) VALUES (?, ?) ON DUPLICATE KEY UPDATE email = VALUES(email)',
-        [req.note.id, req.viewer]);
+    await db.query(`INSERT INTO likes (note_id, email)
+         SELECT note_id, ? FROM notes WHERE note_id = ? LOCK IN SHARE MODE
+         ON DUPLICATE KEY UPDATE email = VALUES(email)`, [req.viewer, req.note.id]);
     await sendLike(req, res, true);
 });
 
@@ -99,8 +143,9 @@ async function sendLike(req, res, liked) {
 }
 
 router.put('/:id/save', async (req, res) => {
-    await db.query('INSERT INTO saves (note_id, email, save_time) VALUES (?, ?, NOW()) ON DUPLICATE KEY UPDATE email = VALUES(email)',
-        [req.note.id, req.viewer]);
+    await db.query(`INSERT INTO saves (note_id, email, save_time)
+         SELECT note_id, ?, NOW() FROM notes WHERE note_id = ? LOCK IN SHARE MODE
+         ON DUPLICATE KEY UPDATE email = VALUES(email)`, [req.viewer, req.note.id]);
     res.json({ id: req.note.id, saved: true });
 });
 

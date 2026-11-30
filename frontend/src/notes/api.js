@@ -37,6 +37,7 @@ const pathFor = id => '/' + encodeURIComponent(id);
 const live = {
   list: () => request(''),
   get: id => request(pathFor(id)),
+  remove: id => request(pathFor(id), 'DELETE'),
   react: (id, field, enabled) => request(pathFor(id) + '/' + field, enabled ? 'PUT' : 'DELETE'),
   comment: (id, text) => request(pathFor(id) + '/comments', 'POST', { text }),
 };
