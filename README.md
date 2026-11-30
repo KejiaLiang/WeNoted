@@ -3,7 +3,7 @@ Github: https://github.com/KejiaLiang/WeNoted
 
 ## Contributions
 
-| Yuqing Zhou | Kejia Liang, 261180895 | Leon Song, 261114374 | Mert Cezar 
+| Yuqing Zhou, 261142754 | Kejia Liang, 261180895 | Leon Song, 261114374 | Mert Cezar 
 | --- | --- | --- | --- |
 | Database setup | Landing page | Browse page | Register |
 | Saved notes page | Upload page | Note Page | Login |
