@@ -19,8 +19,9 @@ Yuqing Zhou
 
 Kejia Liang:
 - Used Vite + React template for frontend setup, then modified the code to fit our needs. 
-- Used LLMs to help settup the multer library (handle file uploads) and help with backend configuration. 
-- Used LLM to write the useEffect() in PublicNav.jsx
+- Used LLMs to write the multer library (handle file uploads) and help with backend configuration. 
+- Used LLM to write the useEffect() in PublicNav.jsx.
+- Used SVGs from Bootstrap for icons. 
 
 Leon Song
 - Used Codex for the Browse and note detail pages, their shared components and styles, the local preview fixtures, and the notes API integration and testing.
