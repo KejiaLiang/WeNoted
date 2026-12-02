@@ -23,7 +23,7 @@ function Upload(){
     const [alertMessage, setAlertMessage] = useState(null);
     const [successfulMessage, setSuccessfulMessage] = useState(null);
 
-
+    // dropbox action
     function showAlert(message){
         setAlertMessage(message); 
 
@@ -181,7 +181,7 @@ function Upload(){
                             <select name='course' required>
                                 <option value="" disabled selected>Select course</option>
                                 <option value="comp307">comp307</option>
-                                <option value="comp303">comp307</option>
+                                <option value="comp303">comp303</option>
 
                             </select>
                         </div>
@@ -191,7 +191,7 @@ function Upload(){
                             <select name='semester' required>
                                 <option value="" disabled selected>Select semester</option>
                                 <option value="fall2026">Fall 2026</option>
-                                <option value="fall2025">Fall 2026</option>
+                                <option value="fall2025">Fall 2025</option>
                             </select>
                         </div>
                         

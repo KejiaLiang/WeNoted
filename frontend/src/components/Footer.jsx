@@ -7,7 +7,7 @@ function Footer(){
     return(
         <footer>
         
-        <Link to = '/upload'>(c)2026 Team Potato </Link>
+        (c)2026 Team Potato
        
         </footer>
     );
