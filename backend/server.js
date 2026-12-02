@@ -11,6 +11,7 @@ app.use(express.json());
 const notesRoutes = require('./routes/notes');
 const userRoutes = require('./routes/users');
 const coursesSemestersRoute = require('./routes/courses-and-semesters');
+const likeandsaveRoute = require('./routes/like-and-save');
 const loginRoutes = require('./routes/login');
 const signupRoutes = require('./routes/signup');
 
@@ -18,6 +19,7 @@ const signupRoutes = require('./routes/signup');
 app.use('/api/notes', notesRoutes); 
 app.use('/api/auth', userRoutes); 
 app.use('/api/courses-and-semesters', coursesSemestersRoute);
+app.use('/api/like-and-save', likeandsaveRoute)
 app.use('/api/login', loginRoutes);
 app.use('/api/signup', signupRoutes);
 
