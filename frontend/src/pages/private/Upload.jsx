@@ -182,6 +182,7 @@ function Upload(){
                                 <option value="" disabled selected>Select course</option>
                                 <option value="comp307">comp307</option>
                                 <option value="comp303">comp303</option>
+                                <option value="comp250">comp250</option>
 
                             </select>
                         </div>
@@ -192,6 +193,7 @@ function Upload(){
                                 <option value="" disabled selected>Select semester</option>
                                 <option value="fall2026">Fall 2026</option>
                                 <option value="fall2025">Fall 2025</option>
+                                <option value="winter2026">Winter 2026</option>
                             </select>
                         </div>
                         
