@@ -27,6 +27,9 @@ Leon Song
 - Used Codex for the Browse and note detail pages, their shared components and styles, the local preview fixtures, and the notes API integration and testing.
 
 Mert Cezar 
+- Used LLMs to learn the server setup and some of the React specific syntax.
+- Used LLMs to debug some of the code.
+- Used LLMs to for CSS suggestions.
 
 # Additional information
 

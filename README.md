@@ -27,10 +27,19 @@ Leon Song
 - Used Codex for the Browse and note detail pages, their shared components and styles, the local preview fixtures, and the notes API integration and testing.
 
 Mert Cezar 
+- Used LLMs to learn the server setup and some of the React specific syntax.
+- Used LLMs to debug some of the code.
+- Used LLMs to for CSS suggestions.
 
 # Additional information
 
 Yuqing Zhou: 
 - Reused Leon's Browse.css (copy-paste with very minor modifications, modifications mostly for Classname mismatches). 
 - Reused getCredentials() from Kejia's PrivateNav.jsx in both SavedNotes.jsx and MyNotes.jsx. 
-- Reused some of the note-card layout from Leon's Browse.jsx for note displaying in both SavedNotes.jsx and MyNotes.jsx, with heavy modifications (due to I coded my features before Leon finished useNotes.js, I used my own APIs in like-and-save which caused the frontend refactoring). 
+- Reused some of the note-card layout from Leon's Browse.jsx for note idisplaying in both SavedNotes.jsx and MyNotes.jsx, with heavy modifications (due to I coded my features before Leon finished useNotes.js, I used my own APIs in like-and-save which caused the frontend refactoring).
+
+
+
+
+
+ 
