@@ -1,3 +1,4 @@
+/* Leon Song */
 .wn-back { margin: 0 0 18px; }
 .wn-detail { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(305px, 1fr); gap: clamp(22px, 3vw, 48px); align-items: start; }
 .wn-reader { height: clamp(560px, 76vh, 900px); background: var(--pale); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }

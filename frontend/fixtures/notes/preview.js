@@ -1,3 +1,4 @@
+// Leon Song
 import catalog from './catalog.json';
 
 const storageKey = id => 'wenoted:notes-preview:v1:' + id;
