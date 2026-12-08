@@ -24,7 +24,8 @@ Kejia Liang:
 - Used SVGs from Bootstrap for icons. 
 
 Leon Song
-- Used Codex for the Browse and note detail pages, their shared components and styles, the local preview fixtures, and the notes API integration and testing.
+- Used Codex for guidance and questions while connecting Browse and the note detail page to the notes API and testing them.
+- Used Codex to generate boilerplate and initial feature code for Browse and note detail.
 
 Mert Cezar 
 - Used LLMs to learn the server setup and some of the React specific syntax.
